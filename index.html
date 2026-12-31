@@ -3,140 +3,584 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shanmukha Narayana Sarpangala</title>
+  <title>Shanmukha Narayana Sarpangala — Efficient AI &amp; ML Systems</title>
+  <meta name="description" content="Shanmukha Narayana Sarpangala — B.Tech AI & ML at REVA University, Minor in AI at IIT Mandi. Research in Efficient AI & ML Systems, KV-cache compression, and hardware–software co-design." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
-      --text: #1f2937;
+      --surface: #f9fafb;
+      --text: #111827;
+      --text-secondary: #374151;
       --muted: #6b7280;
       --accent: #8c1515;
+      --accent-soft: #fdf2f2;
       --border: #e5e7eb;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      max-width: 780px;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
       margin: 0 auto;
-      padding: 48px 24px 64px;
+      padding: 0 24px;
     }
-    header {
+
+    /* Top Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 24px;
-      margin-bottom: 28px;
+      z-index: 100;
     }
-    h1 {
-      font-size: 2rem;
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+    }
+
+    .nav-brand {
+      font-family: 'Source Serif 4', Georgia, serif;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-    .subtitle {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 14px;
-    }
-    .links a {
-      color: var(--accent);
+      font-size: 1.02rem;
+      color: var(--text);
       text-decoration: none;
-      margin-right: 16px;
-      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
       font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
     }
-    .links a:hover { text-decoration: underline; }
-    section { margin-bottom: 32px; }
-    h2 {
-      font-size: 1.15rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+
+    .nav-links a:hover {
       color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-      margin-bottom: 14px;
     }
-    p { margin-bottom: 12px; }
-    .item { margin-bottom: 16px; }
-    .item-title { font-weight: 600; color: var(--text); }
-    .item-meta { color: var(--muted); font-size: 0.92rem; }
-    .item a { color: var(--accent); text-decoration: none; }
-    .item a:hover { text-decoration: underline; }
+
+    /* Hero Section */
+    header {
+      padding: 52px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 164px;
+      gap: 36px;
+      align-items: center;
+    }
+
+    h1 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .affiliation {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-bio {
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      margin-bottom: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 13px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--bg);
+      transition: all 0.15s ease;
+    }
+
+    .btn-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar {
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Interest Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #f5c6c6;
+      border-radius: 999px;
+    }
+
+    /* Cards / Entries */
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .entry {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      transition: border-color 0.15s ease;
+    }
+
+    .entry:hover {
+      border-color: #d1d5db;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .entry-title a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .entry-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .entry-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .entry-authors {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .entry-meta {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .entry-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Two-column grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* Simple Bullet List */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Skills Table */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 10px 16px;
+      font-size: 0.93rem;
+    }
+
+    .skills-label {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .skills-value {
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding-top: 16px;
+      padding: 24px 0 40px;
       color: var(--muted);
       font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .avatar-wrap {
+        order: -1;
+        justify-content: flex-start;
+      }
+      .avatar {
+        width: 112px;
+        height: 112px;
+      }
+      .grid-2, .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      h1 {
+        font-size: 1.85rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Shanmukha Narayana Sarpangala</h1>
-    <div class="subtitle">
-      B.Tech AI &amp; ML @ REVA University (9.8 CGPA) &middot; Minor in AI @ IIT Mandi &middot; Bengaluru, India
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">S. N. Sarpangala</a>
+      <div class="nav-links">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Education &amp; Exp</a>
+        <a href="#honors">Honors</a>
+        <a href="#skills">Skills</a>
+      </div>
     </div>
-    <div class="links">
-      <a href="https://github.com/ShanmukhaNarayanaSarpangala" target="_blank">GitHub</a>
-      <a href="https://www.linkedin.com/in/shanmukha-narayana" target="_blank">LinkedIn</a>
-      <a href="https://orcid.org/0009-0008-8446-8618" target="_blank">ORCID</a>
-      <a href="https://www.scopus.com/authid/detail.uri?authorId=61089184100" target="_blank">Scopus</a>
-    </div>
-  </header>
+  </nav>
 
-  <section>
-    <h2>About</h2>
-    <p>
-      I am a pre-final year B.Tech Artificial Intelligence &amp; Machine Learning undergraduate at
-      <strong>REVA University</strong>, Bengaluru, pursuing a concurrent Minor in Artificial Intelligence from
-      <strong>IIT Mandi</strong>. My research focuses on <strong>Efficient AI &amp; ML Systems</strong>—specifically
-      memory-efficient LLM inference, KV-cache compression, and hardware–software co-design.
-    </p>
-  </section>
+  <main class="container">
+    <!-- Hero -->
+    <header>
+      <div class="hero-grid">
+        <div>
+          <h1>Shanmukha Narayana Sarpangala</h1>
+          <div class="tagline">Efficient AI &amp; ML Systems &middot; Hardware–Software Co-Design</div>
+          <div class="affiliation">
+            B.Tech AI &amp; ML, REVA University (9.7 / 10.0 CGPA) &middot; Minor in AI, IIT Mandi (CCE) &middot; Bengaluru, India
+          </div>
+          <p class="hero-bio">
+            I follow a <strong>Systems-First, Math On-Demand</strong> approach—working at the intersection of hardware–software co-design and ML systems. Rather than treating neural networks as black boxes, I focus on how model architectures, memory hierarchies, and compute kernels interact on real hardware to deliver faster, memory-efficient, and reproducible deep learning systems.
+          </p>
+          <div class="social-links">
+            <a class="btn-link" href="https://github.com/ShanmukhaNarayanaSarpangala" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn-link" href="https://www.linkedin.com/in/shanmukha-narayana" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn-link" href="https://orcid.org/0009-0008-8446-8618" target="_blank" rel="noopener">ORCID</a>
+            <a class="btn-link" href="https://www.scopus.com/authid/detail.uri?authorId=61089184100" target="_blank" rel="noopener">Scopus</a>
+          </div>
+        </div>
+        <div class="avatar-wrap">
+          <img
+            src="https://github.com/ShanmukhaNarayanaSarpangala.png"
+            alt="Shanmukha Narayana Sarpangala"
+            class="avatar"
+          />
+        </div>
+      </div>
 
-  <section>
-    <h2>Research &amp; Preprints</h2>
-    <div class="item">
-      <div class="item-title">HadaBit-KV: Memory-Efficient KV-Cache Compression for LLM Inference</div>
-      <div class="item-meta">Shanmukha Narayana Sarpangala, Syed Thouheed Ahmed &middot; <em>Preprint (Preparing for arXiv)</em></div>
-    </div>
-    <div class="item">
-      <div class="item-title">IEEE NMITCON 2026 Publication</div>
-      <div class="item-meta">Shanmukha Narayana Sarpangala et al. &middot; <em>Published IEEE Conference Paper</em></div>
-    </div>
-  </section>
+      <div class="pills">
+        <span class="pill">Efficient AI &amp; ML Systems</span>
+        <span class="pill">LLM Inference &amp; KV-Cache Compression</span>
+        <span class="pill">Hardware–Software Co-Design</span>
+        <span class="pill">Memory-Efficient Deep Learning</span>
+        <span class="pill">Medical Imaging AI</span>
+      </div>
+    </header>
 
-  <section>
-    <h2>Selected Projects</h2>
-    <div class="item">
-      <div class="item-title">
-        <a href="https://github.com/ShanmukhaNarayanaSarpangala/local-kv-manager" target="_blank">local-kv-manager</a>
-      </div>
-      <div class="item-meta">
-        Memory-budgeted KV-cache management for local LLM inference using pre-allocated ring buffers and hardware-aware profiling.
-      </div>
-    </div>
-    <div class="item">
-      <div class="item-title">
-        <a href="https://github.com/ShanmukhaNarayanaSarpangala/RAG_from_scratch" target="_blank">RAG_from_scratch</a>
-      </div>
-      <div class="item-meta">
-        From-scratch implementation of Retrieval-Augmented Generation pipelines in Python.
-      </div>
-    </div>
-    <div class="item">
-      <div class="item-title">
-        <a href="https://github.com/ShanmukhaNarayanaSarpangala/lung-cancer-detection" target="_blank">lung-cancer-detection</a>
-      </div>
-      <div class="item-meta">
-        Deep learning histopathology classification model (1st Place, IIT Mandi Hackathon).
-      </div>
-    </div>
-  </section>
+    <!-- Research & Publications -->
+    <section id="research">
+      <h2>Publications &amp; Research</h2>
+      <div class="entry-list">
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">HadaBit-KV: Memory-Efficient KV-Cache Compression for LLM Inference</div>
+            <span class="entry-badge">Preprint (arXiv)</span>
+          </div>
+          <div class="entry-authors">
+            <strong>Shanmukha Narayana Sarpangala</strong>, Syed Thouheed Ahmed
+          </div>
+          <div class="entry-meta">Under mentor review for arXiv submission (cs.LG / cs.AR) &middot; First-Author Systems Research</div>
+          <div class="entry-desc">
+            Designed a memory-efficient KV-cache compression framework targeting long-context and local LLM inference under tight memory budgets.
+          </div>
+        </div>
 
-  <footer>
-    &copy; 2026 Shanmukha Narayana Sarpangala
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">IEEE NMITCON 2026 Conference Publication</div>
+            <span class="entry-badge">IEEE Published</span>
+          </div>
+          <div class="entry-authors">
+            <strong>Shanmukha Narayana Sarpangala</strong> et al.
+          </div>
+          <div class="entry-meta">Published &amp; Presented at IEEE NMITCON 2026 &middot; Indexed on IEEE Xplore / Scopus</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Collaborative Research Manuscripts (Systems, Security &amp; Healthcare AI)</div>
+            <span class="entry-badge">Under Review</span>
+          </div>
+          <div class="entry-authors">
+            <strong>Shanmukha Narayana Sarpangala</strong>, Syed Thouheed Ahmed, and international collaborators
+          </div>
+          <div class="entry-meta">Multiple completed manuscripts spanning post-quantum telemedicine security (<em>PQ-TeleCare</em>), trust-weighted 5G/6G V2X-ICPS edge orchestration, and privacy-preserving EHR sharing.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="grid-2">
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">
+              <a href="https://github.com/ShanmukhaNarayanaSarpangala/local-kv-manager" target="_blank" rel="noopener">local-kv-manager</a>
+            </div>
+            <span class="entry-badge">Python &middot; MLX</span>
+          </div>
+          <div class="entry-desc">
+            Memory-budgeted KV-cache manager for local LLM inference featuring pre-allocated ring buffers, eviction budgeting, and latency/memory profiling (TTFT, decode throughput, peak RAM).
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">
+              <a href="https://github.com/ShanmukhaNarayanaSarpangala/RAG_from_scratch" target="_blank" rel="noopener">RAG_from_scratch</a>
+            </div>
+            <span class="entry-badge">Python &middot; NLP</span>
+          </div>
+          <div class="entry-desc">
+            First-principles implementation of Retrieval-Augmented Generation pipelines covering document chunking, embedding retrieval, and context grounding.
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">
+              <a href="https://github.com/ShanmukhaNarayanaSarpangala/lung-cancer-detection" target="_blank" rel="noopener">lung-cancer-detection</a>
+            </div>
+            <span class="entry-badge">Deep Learning</span>
+          </div>
+          <div class="entry-desc">
+            Histopathology image classification pipeline for lung cancer detection (ResNet50 &amp; Grad-CAM interpretability). Awarded <strong>1st Place</strong> at the IIT Mandi Hackathon.
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Applied AI &amp; NLP Tools</div>
+            <span class="entry-badge">Python</span>
+          </div>
+          <div class="entry-desc">
+            Built end-to-end machine learning prototypes including a spam detection classifier, an AI chatbot, and automated LaTeX research manuscript workflows.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Experience -->
+    <section id="experience">
+      <h2>Education &amp; Experience</h2>
+      <div class="entry-list">
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">REVA University, Bengaluru</div>
+            <span class="entry-badge">9.7 / 10.0 CGPA</span>
+          </div>
+          <div class="entry-meta">B.Tech in Artificial Intelligence &amp; Machine Learning &middot; Pre-final Year &middot; Top 3 in class, Top 5 in batch</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Indian Institute of Technology (IIT) Mandi</div>
+            <span class="entry-badge">Concurrent Minor</span>
+          </div>
+          <div class="entry-meta">Minor Degree in Artificial Intelligence (CCE) &middot; Focused on machine learning foundations &amp; applied AI</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">AICTE IDEA Lab — AI in Healthcare Intern</div>
+            <span class="entry-badge">12 / 1,500 Selected</span>
+          </div>
+          <div class="entry-meta">Selective research internship developing deep learning solutions for medical imaging and healthcare diagnostics.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honors & Coding -->
+    <section id="honors">
+      <h2>Honors &amp; Competitive Programming</h2>
+      <ul class="clean-list">
+        <li><strong>1st Place Winner</strong> — IIT Mandi Hackathon for deep learning-based lung cancer detection.</li>
+        <li><strong>Youngest Presenter</strong> — Presented peer-reviewed IEEE research paper during 4th semester.</li>
+        <li><strong>LeetCode:</strong> 500 Days Submission Badge &amp; Annual Badge (2026).</li>
+        <li><strong>Codeforces:</strong> 229 problems solved &middot; 195-day max consecutive streak.</li>
+        <li><strong>HackerRank:</strong> 5★ C++, 4★ Python, 4★ Problem Solving, and 3★ SQL.</li>
+      </ul>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skills-label">Languages</div>
+        <div class="skills-value">C++, Python, SQL, MATLAB, LaTeX</div>
+
+        <div class="skills-label">ML &amp; Systems</div>
+        <div class="skills-value">PyTorch, MLX, KV-Cache Optimization, RAG, Deep Learning, Grad-CAM, Profiling</div>
+
+        <div class="skills-label">Tools &amp; Platforms</div>
+        <div class="skills-value">Git, GitHub, Overleaf, Linux, Jupyter Notebook, NVIDIA GPU Training</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>&copy; 2026 Shanmukha Narayana Sarpangala</div>
+    <div>ORCID: 0009-0008-8446-8618 &middot; Scopus: 61089184100</div>
   </footer>
 
 </body>
